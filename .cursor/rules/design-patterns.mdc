@@ -1,0 +1,6 @@
+---
+alwaysApply: true
+---
+
+- Use screenplay pattern in the project
+- Keep solid principles, but the quality of the test is more important than the quality of the code

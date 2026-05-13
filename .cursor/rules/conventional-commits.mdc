@@ -1,0 +1,9 @@
+---
+description: conventional commits in github
+alwaysApply: false
+---
+
+- When you commit any change please follow this structure 
+<type>[optional scope]: <description>
+[optional body]
+[optional footer(s)]
