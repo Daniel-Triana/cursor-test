@@ -32,6 +32,11 @@ npx playwright install chromium
 
 The Playwright config sets `baseURL` to `https://www.saucedemo.com` and runs against **Chromium** (desktop Chrome profile). In CI (`CI` environment variable set), `forbidOnly` is enforced, retries are enabled, and parallelism uses a single worker for stability.
 
+## Continuous integration
+
+- **GitHub Actions** — workflow [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) runs on every push and pull request targeting `main`: `npm ci`, Playwright Chromium with system deps, then `npm test`. Failed runs still upload the HTML report as a workflow artifact (retained seven days).
+- **Local parity** — on Linux, macOS, or [Git Bash](https://gitforwindows.org/) / WSL, run `bash scripts/run-e2e-tests.sh` from the repo root to mirror the CI steps.
+
 ## Project layout
 
 | Path | Purpose |
@@ -42,6 +47,8 @@ The Playwright config sets `baseURL` to `https://www.saucedemo.com` and runs aga
 | `src/screenplay/questions/` | Assertions and reads (inventory visible, cart badge, errors) |
 | `src/site/swag-labs.ts` | Selectors and shared demo constants |
 | `tests/` | Spec files and `tests/support/screenplay-test.ts` (fixture that wires an `Actor` per test) |
+| `.github/workflows/` | CI workflows |
+| `scripts/` | Shell helpers (for example `run-e2e-tests.sh`) |
 
 Specs call `actor.attemptsTo(...)` for interactions and `actor.asks(...)` for checks, which keeps scenarios readable and aligns with the workspace convention of screenplay-style automation.
 
